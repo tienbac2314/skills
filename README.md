@@ -12,15 +12,16 @@ The repository provides two specialized, cleanly differentiated documentation tr
 
 ```
 ┌────────────────────────────────────────┐   ┌────────────────────────────────────────┐
-│     Track 1: Developer & Codebase      │   │    Track 2: Enterprise BA & Gov        │
+│     Track 1: Standard & Technical      │   │     Track 2: Enterprise 4-in-1 Gov     │
 │    `write-docs`  &  `review-docs`      │   │`enterprise-write-docs` & `*-review`    │
 ├────────────────────────────────────────┤   ├────────────────────────────────────────┤
-│ • Audience: Devs, SDK users, engineers │   │ • Audience: Stakeholders, BA, PO, PM   │
-│ • Focus: Code, APIs, Quickstarts,      │   │ • Focus: URD, SRS, 4-in-1 PTTKHT,      │
-│   Architecture guides, Tech Nuggets    │   │   5D Business Rules, Data Scope RBAC,  │
-│ • Inspiration: tldraw docs-guide       │   │   Crypto, Runbooks, UAT Minutes        │
-│ • Principles: Runnable code, 1-3 paras,│   │ • Principles: Formal sign-off, RTM,    │
-│   progressive disclosure, zero AI fluff│   │   audit columns, legal acceptance      │
+│ • Audience: Devs, Tech Leads, BA, PM   │   │ • Audience: Executives, POs, UAT       │
+│ • Focus: BRD, SRS, PRD, HLD, LLD,      │   │ • Focus: 4-in-1 Unified Spec (PTTKHT), │
+│   API contracts, ADRs, Incident/Opt    │   │   12-field UC Cards, 5D Business Rules,│
+│   reports, Vietnamese terminology      │   │   Data Scope RBAC, Field Encryption,   │
+│ • Principles: Natural Vietnamese,      │   │   Runbooks, Legal Acceptance Minutes   │
+│   byte-exact symbols, 1-3 paras,       │   │ • Principles: Formal sign-off, RTM,    │
+│   progressive disclosure, zero AI fluff│   │   audit columns, non-negotiable checks │
 └────────────────────────────────────────┘   └────────────────────────────────────────┘
 ```
 
@@ -30,22 +31,22 @@ The repository provides two specialized, cleanly differentiated documentation tr
 
 | Skill | Track | Primary Purpose | Key Artifacts |
 | :--- | :--- | :--- | :--- |
-| [`write-docs`](write-docs/SKILL.md) | **Developer & Codebase** | Author clean, high-density documentation for software engineers, SDK users, and codebase maintainers. | Quickstarts, API reference tables, codebase architecture guides, code recipes, engineering deep-dives ("nuggets"), ADRs. |
-| [`review-docs`](review-docs/SKILL.md) | **Developer & Codebase** | Dual-lens evaluation loop auditing technical accuracy against repository source code and developer usability. | Code alignment (`file:line`), runnable snippets, 1-3 sentence paragraphs, progressive disclosure, zero AI fluff. |
+| [`write-docs`](write-docs/SKILL.md) | **Standard & Technical** | Universal authoring guide for software projects: Business Analysis, Architecture specs, and concise incident/optimization reports. | Natural Vietnamese terminology rules, 4-section concise reports (`Vấn đề / Giải pháp / Phương pháp / Kết luận`), BRD, SRS, PRD, HLD, LLD, API specs, ADRs. |
+| [`review-docs`](review-docs/SKILL.md) | **Standard & Technical** | Dual-lens evaluation loop auditing style/voice, technical accuracy against source code, and Vietnamese report rigor. | Code alignment (`file:line`), natural Vietnamese checks, compact glossary validation, RSS vs heap distinction, triage decision gate. |
 | [`enterprise-write-docs`](enterprise-write-docs/SKILL.md) | **Enterprise BA & Gov** | Author high-governance specifications for enterprise banking, telecommunications, and mission-critical systems. | 4-in-1 Unified Spec (PTTKHT), 12-field Use Case Cards, 5D Business Rules (BR-xxx), Data Scope RBAC, Field encryption, CSDL tables. |
 | [`enterprise-review-docs`](enterprise-review-docs/SKILL.md) | **Enterprise BA & Gov** | Strict compliance audit enforcing enterprise governance, quantified NFRs, CSDL audit columns, and operational runbook dependency order. | Scorecard out of 40, audit checklists for URD, SRS, HLD, LLD, CSDL, HDVH, and Test Matrices. |
 | [`mermaid-cli`](mermaid-cli/SKILL.md) | **Diagram Compilation** | Generate, compile, or export Mermaid diagrams to SVG, PNG, or PDF static assets, or process markdown blocks via CLI. | [`mmdc`](mermaid-cli/README.md) CLI wrapper, multi-theme raster/vector export, markdown code block replacements. |
 
 ---
 
-## Track 1: Developer Documentation (`write-docs` / `review-docs`)
+## Track 1: Standard & Technical Documentation (`write-docs` / `review-docs`)
 
-Modeled on the engineering principles of the **tldraw docs guide**:
-- **Progressive Disclosure**: Simplest working example first, then configuration, then deep internals and edge cases.
-- **High-Density Scannability**: 1 to 3 sentences per paragraph. Structured tables for parameters, flags, and options.
-- **Runnable Code**: Every snippet must have valid syntax, correct imports, and realistic domain payloads (no `foo`/`bar`).
-- **Technical "Nuggets"**: Engineering deep-dives that frame the hard problem, explain the key insight, walk through the solution as "what we did", and discuss tradeoffs.
-- **Zero Redundancy**: Show complete implementations once; avoid repeating trimmed-down snippets across multiple sections.
+High-clarity technical and business analysis documentation standards:
+- **Natural Vietnamese Terminology**: Use natural Vietnamese equivalents (`dữ liệu kiểm thử`, `dữ liệu còn tồn`, `mức trước kiểm thử`, `kiểm tra luồng cơ bản`, `chạy đồng thời`), preserving byte-exact source identifiers and user-approved terms (`budget`, `duration`).
+- **Compact Glossary & Metric Precision**: Unfamiliar abbreviations explained on first use; single compact glossary table with one term per row; RSS distinguished from Java heap with PID continuity and units.
+- **Concise Incident & Optimization Reports**: Standardized 4-section structure (`Vấn đề`, `Giải pháp`, `Phương pháp kiểm thử`, `Kết luận`), separating historical measured runs from future configuration examples.
+- **Progressive Disclosure**: High-level context first, standard path, then deep architectural details, edge cases, and recovery.
+- **High-Density Scannability & Active Voice**: 1 to 3 sentences per paragraph, tables over prose, zero AI filler words.
 
 ---
 
