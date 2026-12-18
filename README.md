@@ -2,7 +2,9 @@
 
 Agent skills for authoring, auditing, and iteratively refining technical documentation across software projects.
 
-Compatible with **Antigravity (AGY)**, **Codex**, **Claude Code**, and agentic coding workflows supporting `SKILL.md` specifications.
+Compatible with **Antigravity (AGY)**, **Codex**, **Claude Code**, **OpenCode**, and agentic coding workflows supporting `SKILL.md` and `AGENTS.md` specifications.
+
+Includes global agent rules and Vietnamese commit style conventions in [`AGENTS.md`](AGENTS.md).
 
 ---
 
@@ -104,9 +106,12 @@ Modular markdown blueprints ready for enterprise project execution:
 ## Installation & Usage
 
 ### 1. Antigravity (AGY) & Universal Agents
-Install globally to `~/.gemini/config/skills/` (Antigravity) or `~/.agents/skills/` (Codex / Claude Code / OpenCode):
+Install skills globally to `~/.gemini/config/skills/` (Antigravity) or `~/.agents/skills/` (Codex / Claude Code / OpenCode), and copy [`AGENTS.md`](AGENTS.md) to your agent global rules path (`~/.gemini/config/AGENTS.md`, `~/.codex/AGENTS.md`, `~/.config/opencode/AGENTS.md`, or `~/.claude/CLAUDE.md`):
 ```bash
 TARGET=~/.gemini/config/skills  # or ~/.agents/skills
+
+# Global agent rules
+cp AGENTS.md ~/.gemini/config/AGENTS.md  # or ~/.codex/AGENTS.md, ~/.config/opencode/AGENTS.md
 
 # Developer documentation skills
 cp -r write-docs review-docs "$TARGET/"
