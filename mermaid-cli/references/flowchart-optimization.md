@@ -143,9 +143,38 @@ flowchart TD
     </div>"]:::transparentNode
 ```
 
+### Critical Constraint: TD vs LR Legend Routing
+
+* **In `flowchart TD` (Vertical flows):** Bottom anchoring works via `LAST_NODE ~~~ LEGEND` because ranks flow downward.
+* **In `flowchart LR` (Horizontal swimlanes):** `~~~ LEGEND` places the legend to the **FAR RIGHT** as a separate column, creating a massive horizontal void.
+* **Do NOT wrap in `flowchart TD` with inner `direction LR`:** Mermaid Dagre **ignores** inner `direction LR` when edges cross subgraphs and collapses everything into a tall vertical tower.
+* **Solution for `flowchart LR`:**
+  1. **Option A (Sidebar Subgraph - Recommended):** Place legend in a dedicated sidebar subgraph on the left:
+     ```mermaid
+     flowchart LR
+         subgraph LEGEND["CHÚ GIẢI"]
+             direction TB
+             L1["Trạng thái thường"]
+             L2["Điểm hội tụ duyệt"]
+         end
+         START(["● Bắt đầu"]) --> TIER1
+     ```
+  2. **Option B (Document Caption):** Omit the legend inside Mermaid and render it in Markdown / Word caption beneath the diagram.
+
 ---
 
-## 6. Architectural Boundary: When to Bail Out of Mermaid
+## 6. The 4 Fatal Flowchart Anti-Patterns & Visual Triage
+
+| Symptom in `view_file` | Root Cause | Exact Fix |
+|---|---|---|
+| **Diagram is a 1:4 tall skinny tower** | Nested `subgraph direction LR` inside `flowchart TD`. Dagre collapses to TD when inter-subgraph edges exist. | Change root to `flowchart LR`. Remove outer wrapper container. |
+| **Giant 70px black bowling ball** | Used `START(( ))` with solid dark fill. Double parens without text balloon in size. | Use `START(["● Bắt đầu"]):::startPill` with `rx:16px` and font size. |
+| **Ugly horseshoe pipe running around perimeter** | Bidirectional or backward edge across subgraphs creates a cycle in Dagre. | Make return lines dashed `-.->`. Never link both A $\to$ B and B $\to$ A directly with solid lines. |
+| **Giant 2000px empty chasm between swimlanes** | Used `TIER2 ~~~ LEGEND` in an `LR` flowchart, forcing LEGEND into intermediate rank. | Remove `~~~ LEGEND`. Use sidebar subgraph `subgraph LEGEND` on the left. |
+
+---
+
+## 7. Architectural Boundary: When to Bail Out of Mermaid
 
 Recognize when requirements exceed Mermaid's engine capabilities:
 

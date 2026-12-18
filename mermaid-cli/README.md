@@ -10,6 +10,7 @@ The companion agent instructions are in [`SKILL.md`](SKILL.md) (the skill itself
 
 - **Node.js**: v18.0.0 or higher.
 - **npm**, **pnpm**, or **yarn**.
+- **Python 3** *(optional)*: Only needed when using the direct SVG generation fallback (`references/direct-svg-generation.md`) paired with Puppeteer's bundled headless Chromium.
 
 ---
 
@@ -121,4 +122,5 @@ For advanced layout optimization, visual geometry, and troubleshooting, refer to
 - [`references/syntax-and-escaping.md`](references/syntax-and-escaping.md) (Escaping `#35;`, quotes, comparison entities)
 - [`references/enterprise-styling.md`](references/enterprise-styling.md) (Semantic colors, unidirectional flows)
 - [`references/document-export-docx.md`](references/document-export-docx.md) (White backgrounds, high-DPI `-s 5`, Word sizing)
+- [`references/direct-svg-generation.md`](references/direct-svg-generation.md) (Dual-engine Python SVG generator + bundled headless Chromium 4K rendering)
 - [`references/troubleshooting-and-ci.md`](references/troubleshooting-and-ci.md) (Puppeteer `--no-sandbox`, Linux fonts)

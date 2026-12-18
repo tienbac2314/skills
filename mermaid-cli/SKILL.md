@@ -79,6 +79,7 @@ For specialized patterns, edge cases, and architectural best practices, consult 
 | **Syntax & Escaping** | [syntax-and-escaping.md](references/syntax-and-escaping.md) | Escaping `#` with `#35;` (ticket/URL hashes), quotes `&quot;`, comparisons `&lt;=`, node shapes. |
 | **Enterprise Styling** | [enterprise-styling.md](references/enterprise-styling.md) | Semantic palette hygiene, avoiding red for Ops lanes, component vs sequence boundaries. |
 | **Word & DOCX Export** | [document-export-docx.md](references/document-export-docx.md) | `-b "#FFFFFF"`, high-DPI scaling (`-s 5`), SVG vector pairing, page aspect ratio fitting. |
+| **Direct SVG Generation** | [direct-svg-generation.md](references/direct-svg-generation.md) | Dual-engine escape rule: Python SVG generator for multi-tier swimlanes & return corridors where Dagre fails, bundled Chromium 4K rendering. |
 | **Troubleshooting & CI** | [troubleshooting-and-ci.md](references/troubleshooting-and-ci.md) | Puppeteer sandbox fixes (`--no-sandbox`), headless Linux fonts, PowerShell paths. |
 
 

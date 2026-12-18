@@ -259,8 +259,13 @@ flowchart LR
 **Sub-pattern A (Dual Mechanism with Inhibitors - Assets 5, 17):**
 Linear stage progression (10 $\to$ 20 $\to$ 30 $\to$ 40 $\to$ 50) paired with an independent Toggle Switch card. Crossed lines (`-.-x`) indicate the action is blocked in terminal states.
 
-**Sub-pattern B (Multi-Tier Administrative Approval - Asset 10):**
+**Sub-pattern B (Multi-Tier Administrative Approval - Asset 10, Asset 6):**
 Three vertical swimlanes (Cấp cơ sở $\to$ Cấp đơn vị $\to$ Cấp hệ thống). Forward solid lines show progression; backward dashed lines represent return/rejection corridors.
+
+> [!WARNING]
+> **Dagre Layout Limitation on Overhead Corridors:**
+> When backward return links cross tiers (e.g. Tier 2 Director $\to$ Tier 1 Staff Rejection), Dagre routes edges around the far outside perimeter, resulting in an awkward horseshoe shape. Furthermore, placing legends at the bottom of `flowchart LR` can push them thousands of pixels to the right.
+> **For 99% pixel-perfect fidelity with overhead return corridors**, follow [direct-svg-generation.md](direct-svg-generation.md) to generate the diagram via a Python SVG generator script and render via Chrome Headless Shell.
 
 ```mermaid
 %%{init: {"flowchart": {"rankSpacing": 25, "nodeSpacing": 20, "curve": "linear"}}}%%
@@ -344,8 +349,42 @@ flowchart LR
 
 ---
 
-### Archetype 8: Conceptual Data Model / ERD Matrix (Assets 8, 19)
-**Pattern:** 2-Row $\times$ 4-Column entity layout. Each entity card lists `# Id`, `-> FK`, attributes. Cardinalities labeled along straight lines (`1`, `N`, `0..1`). Focal encrypted entity highlighted in red.
+### Archetype 8: Conceptual Data Model & Relational ERD Matrix (Assets 8, 19)
+
+**A. Native Standard: Tabular `erDiagram` with 4 Columns (Recommended - Curity Standard):**
+Mermaid natively supports `erDiagram` syntax. When every attribute includes a quoted description (`TYPE field KEY "Mô tả"`), Mermaid automatically generates a professional 4-column relational table (`DataType | Attribute | Key | Description`) with distinct header/border accent colors and crow's foot notation (`||--o{`, `||--||`):
+
+```mermaid
+erDiagram
+    users ||--o{ artifact : "tạo và cập nhật"
+    user_role ||--o{ users : "phân quyền tài khoản"
+    military_unit ||--o{ users : "thuộc biên chế đơn vị"
+    artifact ||--o{ artifact_image : "bộ sưu tập hình ảnh"
+
+    users {
+        VARCHAR_255 id PK "Khóa chính UUID người dùng"
+        VARCHAR_255 username UK "Tên tài khoản đăng nhập"
+        VARCHAR_255 email UK "Hòm thư quân sự duy nhất"
+        VARCHAR_20 role "Vai trò RBAC hệ thống"
+        VARCHAR_255 military_unit_id FK "Khóa ngoại đơn vị trực thuộc"
+        TIMESTAMPTZ created_at "Thời điểm cấp tài khoản"
+    }
+
+    artifact {
+        VARCHAR_255 id PK "Khóa chính UUID hiện vật"
+        VARCHAR_255 artifact_code UK "Mã hiện vật hệ thống"
+        VARCHAR_255 name "Tên gọi hiện vật bảo tàng"
+        VARCHAR_20 status "Trạng thái duyệt (7 trạng thái)"
+        VARCHAR_255 created_by_id FK "Cán bộ tạo bản ghi ban đầu"
+        TIMESTAMPTZ created_at "Thời điểm tạo bản ghi"
+    }
+```
+
+> [!TIP]
+> **4-Column Table Secret:** In Mermaid `erDiagram`, typing `TYPE attr KEY "Comment"` creates 4 neat columns. Omitting the quoted comment collapses the table into 2 or 3 columns, looking unpolished. Always provide double-quoted comments for enterprise ERDs.
+
+**B. Conceptual Block Grid: Flowchart Approximation (For High-Level Domain Models):**
+2-Row $\times$ 4-Column entity layout using `flowchart TD` when high-level grouping or cascade highlight arrows are needed without full attribute tables:
 
 ```mermaid
 %%{init: {"flowchart": {"rankSpacing": 35, "nodeSpacing": 25, "curve": "linear"}}}%%
