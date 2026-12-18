@@ -8,7 +8,7 @@ The companion agent instructions are in [`SKILL.md`](SKILL.md) (the skill itself
 
 ## 1. Prerequisites
 
-- **Node.js**: v18.0.0 or higher.
+- **Node.js**: v22.13.0 or higher (required by `@mermaid-js/mermaid-cli` v12+).
 - **npm**, **pnpm**, or **yarn**.
 - **Python 3** *(optional)*: Only needed when using the direct SVG generation fallback (`references/direct-svg-generation.md`) paired with Puppeteer's bundled headless Chromium.
 
@@ -61,6 +61,8 @@ Run via npm scripts or `npx mmdc`.
 ---
 
 ## 3. Environment & Sandbox Configuration (Linux / Docker / CI)
+
+> **v12+ Icon Packs note:** `--iconPacks` loads only from locally installed `node_modules` packages. Use `--iconPacksAndUrls` if dynamically fetching icon packs from a CDN.
 
 `mermaid-cli` uses Puppeteer (headless Chromium) to render diagrams. In Linux, containerized, or sandboxed agent environments, Chromium may require sandbox flags.
 

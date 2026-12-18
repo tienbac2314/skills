@@ -1,6 +1,6 @@
 # anydoc Setup & Installation Guide
 
-This guide explains how to install `firecrawl-anydoc` (`anydoc`) for users and agent environments.
+This guide explains how to install [`firecrawl/anydoc`](https://github.com/firecrawl/anydoc) (`anydoc`) for users and agent environments.
 
 The companion agent instructions are in [`SKILL.md`](SKILL.md) (runtime CLI & Python usage stays lean in `SKILL.md`, while this README documents prerequisites and installation).
 
@@ -8,14 +8,16 @@ The companion agent instructions are in [`SKILL.md`](SKILL.md) (runtime CLI & Py
 
 ## 1. Prerequisites
 
-- **Python**: 3.10 or higher.
-- **pip** or **uv** (`uv tool install` / `uv pip install`).
+Choose either the **Python** or **Node.js** distribution (both ship the same fast Rust engine):
+
+- **Python option:** Python 3.10+ (`pip` or `uv`).
+- **Node.js option:** Node.js 20+ (`npx` zero-install or `npm`).
 
 ---
 
 ## 2. Installation Options
 
-### Option A: `pip` (CLI + Python API)
+### Option A: Python (`pip` — CLI + Python API)
 
 Installs both the `anydoc` CLI command on `PATH` and the `anydoc` Python module:
 
@@ -23,7 +25,7 @@ Installs both the `anydoc` CLI command on `PATH` and the `anydoc` Python module:
 pip install firecrawl-anydoc
 ```
 
-### Option B: `uv` (Isolated CLI Tool)
+### Option B: Python via `uv` (Isolated CLI Tool)
 
 ```bash
 # Install `anydoc` CLI globally without polluting system Python
@@ -33,19 +35,29 @@ uv tool install firecrawl-anydoc
 uv pip install firecrawl-anydoc
 ```
 
+### Option C: Node.js (`npx` Zero-Install or Global `npm`)
+
+```bash
+# Zero-install execution (downloads prebuilt binary on first run)
+npx -y @firecrawl/anydoc report.docx
+
+# Or install globally on PATH
+npm install -g @firecrawl/anydoc
+```
+
 ### Verify Installation
 
 ```bash
 anydoc --help
-python -c "import anydoc; print(anydoc.__name__)"
+python -c "import anydoc; print(anydoc.__name__)"   # if using Python package
 ```
 
 ---
 
 ## 3. Optional OCR Configuration
 
-- Native Office documents (`.docx`, `.doc`, `.pptx`, `.ppt`, `.xlsx`, `.xls`, `.csv`, `.odt`, `.ods`, `.odp`, `.rtf`, `.epub`) and text-based PDFs parse **100% locally** without network calls.
-- Scanned/image-only PDFs support Firecrawl hosted OCR (`--ocr hosted` / `ocr="hosted"`). Keyless usage works out of the box; set `FIRECRAWL_API_KEY` for higher rate limits:
+- Native Office documents (`.docx`, `.doc`, `.docm`, `.pptx`, `.ppt`, `.pptm`, `.pps`, `.pot`, `.ppsx`, `.ppsm`, `.xlsx`, `.xls`, `.xlsm`, `.xlsb`, `.csv`, `.odt`, `.ods`, `.odp`, `.rtf`, `.epub`) and text-based PDFs parse **100% locally** without network calls.
+- Scanned/image-only PDFs exit with code `3` (CLI) or raise `NeedsOcrError` (Python). Rerun with `--ocr hosted` / `ocr="hosted"` to use Firecrawl Parse. Keyless usage works out of the box; set `FIRECRAWL_API_KEY` for higher rate limits:
 
 ```bash
 export FIRECRAWL_API_KEY="fc-..."

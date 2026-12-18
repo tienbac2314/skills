@@ -71,7 +71,7 @@ Modular markdown blueprints ready for enterprise project execution:
 
 ### Diagram Generation (`mermaid-cli`)
 - [`mermaid-cli`](mermaid-cli/SKILL.md): Agent skill for converting Mermaid text diagrams and embedded markdown blocks into SVG, PNG, or PDF images using `mmdc` (plus direct Python SVG fallback in [`references/direct-svg-generation.md`](mermaid-cli/references/direct-svg-generation.md)).
-- **Prerequisite**: Node.js >= 18 + `@mermaid-js/mermaid-cli` (global install or `npx`), plus optional Python 3 for direct SVG fallback.
+- **Prerequisite**: Node.js >= 22.13 + `@mermaid-js/mermaid-cli` (global install or `npx`), plus optional Python 3 for direct SVG fallback.
   ```bash
   npm install -g @mermaid-js/mermaid-cli
   ```
@@ -79,11 +79,13 @@ Modular markdown blueprints ready for enterprise project execution:
 
 ### Fast Document-to-Markdown Conversion (`anydoc`)
 - [`anydoc`](anydoc/SKILL.md): Fast Rust-backed conversion of Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, and PDF files into GitHub-Flavored Markdown.
-- **Prerequisite**: Python >= 3.10 + `firecrawl-anydoc` (optional `FIRECRAWL_API_KEY` for higher hosted OCR rate limits on scanned PDFs).
+- **Prerequisite**: Python >= 3.10 + `firecrawl-anydoc`, **or** Node.js >= 20 (`npx -y @firecrawl/anydoc` zero-install). Optional `FIRECRAWL_API_KEY` for higher hosted OCR rate limits on scanned PDFs.
   ```bash
   pip install firecrawl-anydoc
+  # or zero-install via Node:
+  npx -y @firecrawl/anydoc report.docx
   ```
-  See [`anydoc/README.md`](anydoc/README.md) for `pip`/`uv` install options and OCR configuration.
+  See [`anydoc/README.md`](anydoc/README.md) for `pip`/`uv`/`npx` install options and OCR configuration.
 
 ### Office Authoring, Recalculation & Visual QA (`office-docs`)
 - [`office-docs`](office-docs/SKILL.md): Cross-agent toolkit for authoring, editing, recalculating formulas, structural auditing, and PNG visual review of `.xlsx`, `.docx`, `.pptx`, `.pdf`, and `.csv`.
