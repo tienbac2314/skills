@@ -41,6 +41,7 @@ The repository provides two specialized, cleanly differentiated documentation tr
 | [`anydoc`](anydoc/SKILL.md) | **Document Parsing** | Convert Office documents (`.docx`, `.pptx`, `.xlsx`, `.csv`, `.odt`/`.ods`/`.odp`, `.rtf`, `.epub`) and PDFs to clean GitHub-Flavored Markdown. | [`firecrawl-anydoc`](anydoc/README.md) CLI & Python API, asset extraction, optional hosted OCR. |
 | [`office-docs`](office-docs/SKILL.md) | **Office Authoring & QA** | Create, edit, format, recalculate formulas, audit, and visually verify `.docx`, `.xlsx`, `.pptx`, `.pdf`, and `.csv` files. | [`uv`-based](office-docs/README.md) zero-install workflow, format references, `office_render.py`, `office_verify.py`. |
 | [`larp-worklog`](larp-worklog/SKILL.md) | **Worklog & Jira** | Craft structured Jira tasks, subtasks, acceptance criteria, daily worklogs, and standup summaries from minimal dev crumbs. | Interview protocol, technical impact synthesis, Jira ticket & timesheet templates. |
+| [`windows-mcp`](windows-mcp/SKILL.md) | **Windows Desktop Automation** | Automate Windows 10/11 desktop GUI, UI Automation trees, screenshots, and native apps via `Windows-MCP` (`v0.9+`). | [`windows-mcp`](windows-mcp/README.md) setup & upgrade guide (Python 3.14+, `uv`, Session 1 service), 21-tool map, troubleshooting. |
 
 ---
 
@@ -101,6 +102,15 @@ Modular markdown blueprints ready for enterprise project execution:
 - [`larp-worklog`](larp-worklog/SKILL.md): Turn brief dev notes, diffs, or chat snippets into structured Jira tickets, acceptance criteria, worklog splits, and standup bullets.
 - **Prerequisite**: None (pure prompt/workflow skill; optional browser automation tools if filling Jira UI directly).
 
+### Windows Desktop Automation (`windows-mcp`)
+- [`windows-mcp`](windows-mcp/SKILL.md): Operate Windows 10/11 desktop GUI, capture screenshots/UI trees, and install, upgrade, or troubleshoot `CursorTouch/Windows-MCP` (`v0.9+`).
+- **Prerequisites**: Windows 10/11, [`uv`](https://docs.astral.sh/uv/), and Python 3.14+ (auto-fetched by `uv`).
+  ```powershell
+  uv tool install --force --python 3.14 windows-mcp
+  windows-mcp install --force
+  ```
+  See [`windows-mcp/README.md`](windows-mcp/README.md) for AGY (`~/.gemini/config/mcp_config.json`), Gemini CLI, Claude Code, Codex, Claude Desktop, and security configuration.
+
 ---
 
 ## Installation & Usage
@@ -120,7 +130,7 @@ cp -r write-docs review-docs "$TARGET/"
 cp -r enterprise-write-docs enterprise-review-docs "$TARGET/"
 
 # Utility skills
-cp -r mermaid-cli anydoc office-docs larp-worklog "$TARGET/"
+cp -r mermaid-cli anydoc office-docs larp-worklog windows-mcp "$TARGET/"
 ```
 
 ### 2. Activating in Chat
@@ -132,3 +142,4 @@ cp -r mermaid-cli anydoc office-docs larp-worklog "$TARGET/"
 - `anydoc` - Triggered when converting Office/PDF documents to Markdown.
 - `office-docs` - Triggered when creating, editing, recalculating, or visually auditing Office/PDF files.
 - `larp-worklog` - Triggered when drafting Jira tasks, worklogs, or standups.
+- `windows-mcp` - Triggered when automating Windows desktop UI or installing/configuring/troubleshooting Windows-MCP.
