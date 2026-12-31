@@ -2,16 +2,14 @@
 
 ## Contents
 - [Frontmatter cho note tạo mới](#frontmatter-cho-note-tạo-mới)
-- [Template 1 — Xử lý sự cố / Debug (Tech primary)](#template-1--xử-lý-sự-cố--debug-tech-primary)
-- [Template 2 — Kiến thức & Nghiên cứu (Tech hoặc ngoài Tech)](#template-2--kiến-thức--nghiên-cứu-tech-hoặc-ngoài-tech)
-- [Template 3 — Quy trình / Hướng dẫn thao tác](#template-3--quy-trình--hướng-dẫn-thao-tác)
+- [Template 1 — Xử lý lỗi / Debug (Tech primary)](#template-1--xử-lý-lỗi--debug-tech-primary)
+- [Template 2 — Kiến thức / Nghiên cứu (Tech hoặc ngoài Tech)](#template-2--kiến-thức--nghiên-cứu-tech-hoặc-ngoài-tech)
+- [Template 3 — Hướng dẫn / Quy trình](#template-3--hướng-dẫn--quy-trình)
 - [Template 4 — Daily Worklog & Cross-link](#template-4--daily-worklog--cross-link)
-- [Ví dụ mẫu rút gọn (Template 1)](#ví-dụ-mẫu-rút-gọn-template-1)
+- [Ví dụ mẫu (Template 1)](#ví-dụ-mẫu-template-1)
 
 ## Frontmatter cho note tạo mới
-
-Only include when creating a brand-new topic note (preserve existing frontmatter when merging):
-
+Chỉ thêm khi tạo note chủ đề mới (khi merge thì giữ nguyên frontmatter cũ). Không để dòng `- [ ] ` trống.
 ```yaml
 ---
 tags:
@@ -22,92 +20,81 @@ created: YYYY-MM-DD HH:mm
 # <Tên chủ đề>
 ```
 
-Do not add empty `- [ ] ` lines so task queries stay clean.
-
-## Template 1 — Xử lý sự cố / Debug (Tech primary)
-
-Focus on Section 1 first, then lead directly into Section 2, and close with Section 3:
-
+## Template 1 — Xử lý lỗi / Debug (Tech primary)
+Tập trung vào mục 1, dẫn thẳng sang mục 2, chốt gọn ở mục 3:
 ```markdown
-## YYYY-MM-DD: <Tiêu đề sự cố ngắn gọn>
+## YYYY-MM-DD: <Tiêu đề lỗi ngắn gọn>
 
 ### 1. Vấn đề & Cách xử lý
-- **Bối cảnh & Hiện tượng:** <môi trường + thông báo lỗi / hành vi sai chính xác>
-- **Nguyên nhân gốc rễ:** <chuỗi nhân quả dẫn đến lỗi>
-- **Giải pháp & Kiểm chứng:** <fix tối thiểu + lệnh verify và kết quả kỳ vọng>
+- **Lỗi gặp phải:** <môi trường + thông báo lỗi / hành vi sai; hoặc dùng **Tình huống** nếu không phải bug>
+- **Nguyên nhân:** <vì sao xảy ra lỗi>
+- **Cách xử lý:** <fix tối thiểu + lệnh kiểm tra và kết quả>
 
-### 2. Bản chất cơ chế
-- **Cơ chế hoạt động:** <giải thích nguyên lý hệ thống/công cụ đằng sau nguyên nhân ở mục 1>
-- **Cách tự nhận diện lần sau:** <dấu hiệu, lệnh kiểm tra, tư duy khoanh vùng không cần AI>
+### 2. Cơ chế hoạt động
+- <cách hệ thống/công cụ xử lý đằng sau lỗi ở mục 1>
+- **Cách kiểm tra lần sau:** <dấu hiệu, lệnh soi log/config nhanh>
 
-### 3. Hướng đã loại trừ & Lưu ý
-- **Các hướng đã thử nhưng không phù hợp:** <giả thuyết sai / cách vá tạm bị bỏ và lý do>
-- **Đánh đổi & Điểm cần lưu ý:** <trade-offs, ngoại lệ / edge cases>
+### 3. Lưu ý
+- **Cách đã thử nhưng bỏ:** <hướng sai / cách vá tạm và lý do bỏ>
+- **Đánh đổi & Rủi ro:** <trade-offs, trường hợp ngoại lệ>
 ```
 
-## Template 2 — Kiến thức & Nghiên cứu (Tech hoặc ngoài Tech)
-
+## Template 2 — Kiến thức / Nghiên cứu (Tech hoặc ngoài Tech)
 ```markdown
-## YYYY-MM-DD: <Chủ đề / Câu hỏi nghiên cứu>
+## YYYY-MM-DD: <Chủ đề / Câu hỏi>
 
-### 1. Bối cảnh & Câu hỏi chính
-- **Lý do tìm hiểu:** <bài toán thực tế hoặc câu hỏi mở đầu>
-- **Kết luận nhanh:** <1–2 câu tóm tắt câu trả lời cốt lõi>
+### 1. Câu hỏi & Kết luận
+- **Câu hỏi:** <bài toán thực tế hoặc điều cần tìm hiểu>
+- **Kết luận:** <1–2 câu trả lời ngắn gọn>
 
-### 2. Nguyên lý & Khung kiến thức cốt lõi
-- <giải thích bản chất bằng lời dễ hiểu, sơ đồ hoặc bảng đối chiếu nếu giúp rõ ý, ví dụ cụ thể>
+### 2. Nguyên lý
+- <giải thích dễ hiểu, dùng bảng/ví dụ nếu giúp rõ ý>
 
-### 3. So sánh phương án & Lưu ý áp dụng
-- **Đánh đổi giữa các lựa chọn:** <khi nào nên chọn phương án A vs B>
-- **Điểm cần lưu ý / Sai lầm dễ gặp:** <điều kiện áp dụng thực tế, bẫy thường gặp>
+### 3. So sánh & Lưu ý
+- **So sánh:** <khi nào chọn phương án A hay B>
+- **Lưu ý:** <điều kiện áp dụng, chỗ dễ hiểu nhầm>
 ```
 
-## Template 3 — Quy trình / Hướng dẫn thao tác
-
+## Template 3 — Hướng dẫn / Quy trình
 ```markdown
-## YYYY-MM-DD: <Tên quy trình / thao tác>
+## YYYY-MM-DD: <Tên thao tác / quy trình>
 
-### 1. Mục đích & Khi nào dùng
-- **Áp dụng khi:** <tình huống sử dụng + điều kiện tiên quyết>
+### 1. Khi nào dùng
+- **Áp dụng khi:** <tình huống + điều kiện cần có trước khi làm>
 
-### 2. Các bước thực hiện & Kiểm chứng
+### 2. Các bước
 1. <Bước 1 — lệnh / thao tác cụ thể>
 2. <Bước 2 — ...>
-- **Kiểm chứng hoàn tất:** <dấu hiệu hoặc lệnh xác nhận thành công>
+- **Kiểm tra:** <lệnh hoặc dấu hiệu xác nhận đã xong>
 
-### 3. Lỗi thường gặp & Lưu ý
-- <những chỗ hay làm sai, điểm cần backup / cẩn thận trước khi chạy>
+### 3. Lưu ý & Lỗi hay gặp
+- <chỗ hay sai, điểm cần backup trước khi chạy>
 ```
 
 ## Template 4 — Daily Worklog & Cross-link
-
-Bullet appended under `# Daily Notes` in `01 Daily/YYYY-MM-DD.md`:
-
+Dòng thêm dưới `# Daily Notes` trong `01 Daily/YYYY-MM-DD.md`:
 ```markdown
 - <Tóm tắt 1 dòng việc/bài học> — [[<Topic Note>#YYYY-MM-DD: <Tiêu đề>|<Nhãn ngắn>]]
 ```
-
-Cross-link bullet appended to a secondary topic note when a session spans two topics:
-
+Cross-link ở note phụ khi phiên làm việc liên quan 2 chủ đề:
 ```markdown
 - [[<Primary Note>#YYYY-MM-DD: <Tiêu đề>|YYYY-MM-DD: <Tóm tắt ngắn>]]
 ```
 
-## Ví dụ mẫu rút gọn (Template 1)
-
+## Ví dụ mẫu (Template 1)
 ```markdown
 ## 2026-12-31: Nginx `proxy_pass` dư/thiếu dấu `/` làm sai upstream URI
 
 ### 1. Vấn đề & Cách xử lý
-- **Bối cảnh & Hiện tượng:** Gọi qua Nginx tới `/api/users` trả HTTP `404`, trong khi gọi thẳng upstream port trả `200`.
-- **Nguyên nhân gốc rễ:** Trong `location /api/`, dùng `proxy_pass http://backend/;` (có `/` cuối) khiến Nginx cắt prefix `/api/` và chỉ gửi `/users` sang upstream.
-- **Giải pháp & Kiểm chứng:** Bỏ trailing `/` thành `proxy_pass http://backend;` để giữ nguyên URI `/api/users`. Verify bằng `nginx -t && nginx -s reload && curl -i http://localhost/api/users`.
+- **Lỗi gặp phải:** Gọi qua Nginx tới `/api/users` trả HTTP `404`, gọi thẳng upstream port trả `200`.
+- **Nguyên nhân:** Trong `location /api/`, dùng `proxy_pass http://backend/;` (có `/` cuối) nên Nginx cắt prefix `/api/` và chỉ gửi `/users` sang upstream.
+- **Cách xử lý:** Bỏ `/` cuối thành `proxy_pass http://backend;` để giữ nguyên `/api/users`. Kiểm tra bằng `nginx -t && nginx -s reload && curl -i http://localhost/api/users`.
 
-### 2. Bản chất cơ chế
-- **Cơ chế hoạt động:** `ngx_http_proxy_module` tách tham số `proxy_pass` thành `host[:port]` và `optional_uri`. Không có `optional_uri` thì pass-through nguyên URI gốc; chỉ cần có `/` cuối thì Nginx thay phần `location` prefix đã khớp bằng `optional_uri`.
-- **Cách tự nhận diện lần sau:** Proxy trả `404` còn upstream trực tiếp trả `200` thì kiểm tra cặp `location`/`proxy_pass` qua `nginx -T` và soi URI thực tế ở access log phía upstream.
+### 2. Cơ chế hoạt động
+- `ngx_http_proxy_module` tách tham số `proxy_pass` thành `host[:port]` và `optional_uri`. Không có `optional_uri` thì giữ nguyên URI gốc; chỉ cần có `/` cuối thì Nginx thay prefix đã khớp của `location` bằng `optional_uri`.
+- **Cách kiểm tra lần sau:** Proxy trả `404` còn upstream trả `200` thì chạy `nginx -T` đối chiếu cặp `location`/`proxy_pass` và soi URI thực tế ở access log của upstream.
 
-### 3. Hướng đã loại trừ & Lưu ý
-- **Các hướng đã thử nhưng không phù hợp:** Dùng `rewrite ^/api/(.*)$ /$1 break;` để ép đường dẫn làm config rối và dễ va chạm URL encoding.
-- **Đánh đổi & Điểm cần lưu ý:** Với `location` dùng regex (`~`/`~*`), `proxy_pass` không được kèm URI path (kể cả trailing `/`).
+### 3. Lưu ý
+- **Cách đã thử nhưng bỏ:** Dùng `rewrite ^/api/(.*)$ /$1 break;` làm config rối và dễ sai URL encoding.
+- **Đánh đổi & Rủi ro:** Với `location` dùng regex (`~`/`~*`), `proxy_pass` không được kèm URI path (kể cả `/` cuối).
 ```
