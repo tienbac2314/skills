@@ -38,7 +38,7 @@ npx skills add obsidianmd/obsidian-skills@obsidian-markdown -g -y
 
 - [`SKILL.md`](SKILL.md) — Lean core workflow, vault safety rules, anti-rationalization checks, and approval gate (no silent writes).
 - [`references/writing-guide.md`](references/writing-guide.md) — `OBSIDIAN_VAULT_PATH` resolution, note-type picker, natural Vietnamese terminology guide, Karpathy Wiki merge rules, verified/disambiguated wikilinks, daily note scaffolding, and secret redaction.
-- [`templates/note-templates.md`](templates/note-templates.md) — 3 standardized templates (`Xử lý sự cố / Debug`, `Kiến thức & Nghiên cứu`, `Quy trình / Hướng dẫn thao tác`), daily/cross-link snippets, and a concise worked example.
+- [`templates/note-templates.md`](templates/note-templates.md) — 3 standardized templates (`Xử lý lỗi / Debug`, `Kiến thức / Nghiên cứu`, `Hướng dẫn / Quy trình`), daily/cross-link snippets, and a concise worked example.
 
 ---
 
