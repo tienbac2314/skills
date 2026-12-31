@@ -1,145 +1,148 @@
-# Agent Skills (`skills`)
+# Agent Setup & Skills
 
-Agent skills for authoring, auditing, and iteratively refining technical documentation across software projects.
+Full new-machine setup for AI coding agents — compatible with **Antigravity (AGY)**, **Codex**, **OpenCode**, and **Claude Code**.
 
-Compatible with **Antigravity (AGY)**, **Codex**, **Claude Code**, **OpenCode**, and agentic coding workflows supporting `SKILL.md` and `AGENTS.md` specifications.
-
-Includes global agent rules and Vietnamese commit style conventions in [`AGENTS.md`](AGENTS.md).
+Includes global agent rules ([`AGENTS.md`](AGENTS.md), [`WRITING.md`](WRITING.md)), **10 custom skills**, companion external skills, CLI/MCP tool checklist, and one-shot bootstrap scripts ([`setup.ps1`](setup.ps1) / [`setup.sh`](setup.sh)).
 
 ---
 
-## Two Distinct Documentation Tracks
+## 1. Quick Start (New Machine Bootstrap)
 
-The repository provides two specialized, cleanly differentiated documentation tracks plus utility skills:
+### Automated Setup (Recommended)
 
-```
-┌────────────────────────────────────────┐   ┌────────────────────────────────────────┐
-│     Track 1: Standard & Technical      │   │     Track 2: Enterprise 4-in-1 Gov     │
-│    `write-docs`  &  `review-docs`      │   │`enterprise-write-docs` & `*-review`    │
-├────────────────────────────────────────┤   ├────────────────────────────────────────┤
-│ • Audience: Devs, Tech Leads, BA, PM   │   │ • Audience: Executives, POs, UAT       │
-│ • Focus: BRD, SRS, PRD, HLD, LLD,      │   │ • Focus: 4-in-1 Unified Spec (PTTKHT), │
-│   API contracts, ADRs, Incident/Opt    │   │   12-field UC Cards, 5D Business Rules,│
-│   reports, Vietnamese terminology      │   │   Data Scope RBAC, Field Encryption,   │
-│ • Principles: Natural Vietnamese,      │   │   Runbooks, Legal Acceptance Minutes   │
-│   byte-exact symbols, 1-3 paras,       │   │ • Principles: Formal sign-off, RTM,    │
-│   progressive disclosure, zero AI fluff│   │   audit columns, non-negotiable checks │
-└────────────────────────────────────────┘   └────────────────────────────────────────┘
+```powershell
+# Windows (PowerShell)
+git clone https://github.com/tienbac2314/skills.git
+cd skills
+.\setup.ps1 -DryRun -VaultPath "<path-to-obsidian-vault>" -WithExternal   # preview
+.\setup.ps1 -VaultPath "<path-to-obsidian-vault>" -WithExternal           # apply
 ```
 
----
-
-## Skills Catalog
-
-| Skill | Track | Primary Purpose | Key Artifacts |
-| :--- | :--- | :--- | :--- |
-| [`write-docs`](write-docs/SKILL.md) | **Standard & Technical** | Universal authoring guide for software projects: Business Analysis, Architecture specs, and concise incident/optimization reports. | Natural Vietnamese terminology rules, 4-section concise reports (`Vấn đề / Giải pháp / Phương pháp / Kết luận`), BRD, SRS, PRD, HLD, LLD, API specs, ADRs. |
-| [`review-docs`](review-docs/SKILL.md) | **Standard & Technical** | Dual-lens evaluation loop auditing style/voice, technical accuracy against source code, and Vietnamese report rigor. | Code alignment (`file:line`), natural Vietnamese checks, compact glossary validation, RSS vs heap distinction, triage decision gate. |
-| [`enterprise-write-docs`](enterprise-write-docs/SKILL.md) | **Enterprise BA & Gov** | Author high-governance specifications for enterprise banking, telecommunications, and mission-critical systems. | 4-in-1 Unified Spec (PTTKHT), 12-field Use Case Cards, 5D Business Rules (BR-xxx), Data Scope RBAC, Field encryption, CSDL tables. |
-| [`enterprise-review-docs`](enterprise-review-docs/SKILL.md) | **Enterprise BA & Gov** | Strict compliance audit enforcing enterprise governance, quantified NFRs, CSDL audit columns, and operational runbook dependency order. | Scorecard out of 40, audit checklists for URD, SRS, HLD, LLD, CSDL, HDVH, and Test Matrices. |
-| [`mermaid-cli`](mermaid-cli/SKILL.md) | **Diagram Compilation** | Generate, compile, or export Mermaid diagrams to SVG, PNG, or PDF static assets, or process markdown blocks via CLI. | [`mmdc`](mermaid-cli/README.md) CLI wrapper, direct Python SVG fallback, layout optimization references. |
-| [`anydoc`](anydoc/SKILL.md) | **Document Parsing** | Convert Office documents (`.docx`, `.pptx`, `.xlsx`, `.csv`, `.odt`/`.ods`/`.odp`, `.rtf`, `.epub`) and PDFs to clean GitHub-Flavored Markdown. | [`firecrawl-anydoc`](anydoc/README.md) CLI & Python API, asset extraction, optional hosted OCR. |
-| [`office-docs`](office-docs/SKILL.md) | **Office Authoring & QA** | Create, edit, format, recalculate formulas, audit, and visually verify `.docx`, `.xlsx`, `.pptx`, `.pdf`, and `.csv` files. | [`uv`-based](office-docs/README.md) zero-install workflow, format references, `office_render.py`, `office_verify.py`. |
-| [`larp-worklog`](larp-worklog/SKILL.md) | **Worklog & Jira** | Craft structured Jira tasks, subtasks, acceptance criteria, daily worklogs, and standup summaries from minimal dev crumbs. | Interview protocol, technical impact synthesis, Jira ticket & timesheet templates. |
-| [`windows-mcp`](windows-mcp/SKILL.md) | **Windows Desktop Automation** | Automate Windows 10/11 desktop GUI, UI Automation trees, screenshots, and native apps via `Windows-MCP` (`v0.9+`). | [`windows-mcp`](windows-mcp/README.md) setup & upgrade guide (Python 3.14+, `uv`, Session 1 service), 21-tool map, troubleshooting. |
-
----
-
-## Track 1: Standard & Technical Documentation (`write-docs` / `review-docs`)
-
-High-clarity technical and business analysis documentation standards:
-- **Natural Vietnamese Terminology**: Use natural Vietnamese equivalents (`dữ liệu kiểm thử`, `dữ liệu còn tồn`, `mức trước kiểm thử`, `kiểm tra luồng cơ bản`, `chạy đồng thời`), preserving byte-exact source identifiers and user-approved terms (`budget`, `duration`).
-- **Compact Glossary & Metric Precision**: Unfamiliar abbreviations explained on first use; single compact glossary table with one term per row; RSS distinguished from Java heap with PID continuity and units.
-- **Concise Incident & Optimization Reports**: Standardized 4-section structure (`Vấn đề`, `Giải pháp`, `Phương pháp kiểm thử`, `Kết luận`), separating historical measured runs from future configuration examples.
-- **Progressive Disclosure**: High-level context first, standard path, then deep architectural details, edge cases, and recovery.
-- **High-Density Scannability & Active Voice**: 1 to 3 sentences per paragraph, tables over prose, zero AI filler words.
-
----
-
-## Track 2: Enterprise Templates (`enterprise-write-docs/templates/`)
-
-Modular markdown blueprints ready for enterprise project execution:
-
-- [`urd-srs-template.md`](enterprise-write-docs/templates/urd-srs-template.md): URD / SRS specification featuring the 12-field Use Case Card, 5-dimension Business Rules Catalog (`BR-SCP`, `BR-WF`, `BR-CALC`, `BR-SEC`, `BR-INT`), Data Scope RBAC model, and quantified NFRs.
-- [`hld-template.md`](enterprise-write-docs/templates/hld-template.md): High-Level Design specifying multi-tier topology (Ingress, Microservices, Broker, Persistence), Active-Active / Active-Standby clustering, Data Scope RBAC Model, 7-Step Request Journey & 4 Maintenance Invariants, and Server/Service KPI tables.
-- [`lld-api-template.md`](enterprise-write-docs/templates/lld-api-template.md): Low-Level Design and tabular API contracts (Request/Response headers, query/body params with M/O flags, validation, curl, success 200/201 and error 400/401/403/500 JSON schemas).
-- [`csdl-db-template.md`](enterprise-write-docs/templates/csdl-db-template.md): Database design and data dictionary featuring 4-group Table Classification (Custom, Extended, Baseline, Eliminated), Field-Level Sensitive Data Encryption (AES-256-GCM + HMAC-SHA256 Blind Index), mandatory audit columns, and capacity scaling thresholds.
-- [`runbook-ops-template.md`](enterprise-write-docs/templates/runbook-ops-template.md): Operations runbook with dependency-ordered startup/shutdown sequence, daily inspection checklist, and standardized troubleshooting matrix (`Symptom -> Root Cause -> Workaround -> Permanent Fix`).
-- [`testcase-matrix-template.md`](enterprise-write-docs/templates/testcase-matrix-template.md): Test Traceability Matrix (RTM), multi-browser compatibility matrix (Edge, Chrome, Firefox), 3 execution rounds (L1/L2/L3), 7 enterprise testing levels, and non-negotiable passing invariants.
-- [`bien-ban-nghiem-thu-template.md`](enterprise-write-docs/templates/bien-ban-nghiem-thu-template.md): Formal legally-binding System Acceptance & Pilot Operations Minutes (`BBKT & VHT`) with committee sign-off, quantitative execution statistics, defect tracking, and user survey evaluation.
-
----
-
-## Utility Skills & Prerequisites
-
-### Diagram Generation (`mermaid-cli`)
-- [`mermaid-cli`](mermaid-cli/SKILL.md): Agent skill for converting Mermaid text diagrams and embedded markdown blocks into SVG, PNG, or PDF images using `mmdc` (plus direct Python SVG fallback in [`references/direct-svg-generation.md`](mermaid-cli/references/direct-svg-generation.md)).
-- **Prerequisite**: Node.js >= 22.13 + `@mermaid-js/mermaid-cli` (global install or `npx`), plus optional Python 3 for direct SVG fallback.
-  ```bash
-  npm install -g @mermaid-js/mermaid-cli
-  ```
-  See [`mermaid-cli/README.md`](mermaid-cli/README.md) for full setup instructions (global install, zero-install `npx`, Linux library dependencies, and Puppeteer container sandbox flags).
-
-### Fast Document-to-Markdown Conversion (`anydoc`)
-- [`anydoc`](anydoc/SKILL.md): Fast Rust-backed conversion of Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, and PDF files into GitHub-Flavored Markdown.
-- **Prerequisite**: Python >= 3.10 + `firecrawl-anydoc`, **or** Node.js >= 20 (`npx -y @firecrawl/anydoc` zero-install). Optional `FIRECRAWL_API_KEY` for higher hosted OCR rate limits on scanned PDFs.
-  ```bash
-  pip install firecrawl-anydoc
-  # or zero-install via Node:
-  npx -y @firecrawl/anydoc report.docx
-  ```
-  See [`anydoc/README.md`](anydoc/README.md) for `pip`/`uv`/`npx` install options and OCR configuration.
-
-### Office Authoring, Recalculation & Visual QA (`office-docs`)
-- [`office-docs`](office-docs/SKILL.md): Cross-agent toolkit for authoring, editing, recalculating formulas, structural auditing, and PNG visual review of `.xlsx`, `.docx`, `.pptx`, `.pdf`, and `.csv`.
-- **Prerequisites**:
-  - **Required**: [`uv`](https://docs.astral.sh/uv/) (auto-installs PEP 723 Python libraries on demand: `openpyxl`, `python-docx`, `python-pptx`, `reportlab`, `pypdf`, `pypdfium2`, `pillow`, `pandas`, `xlsxwriter`, `pdfplumber`).
-  - **For `--recalc` & PNG render (`scripts/office_render.py`)**: Microsoft Office (COM) on Windows, or LibreOffice (`soffice`) on Linux/macOS/Windows.
-  - **Recommended**: `anydoc` (`firecrawl-anydoc`) for fast initial file inspection.
-  See [`office-docs/README.md`](office-docs/README.md) for full setup instructions.
-
-### Jira & Worklog Crafting (`larp-worklog`)
-- [`larp-worklog`](larp-worklog/SKILL.md): Turn brief dev notes, diffs, or chat snippets into structured Jira tickets, acceptance criteria, worklog splits, and standup bullets.
-- **Prerequisite**: None (pure prompt/workflow skill; optional browser automation tools if filling Jira UI directly).
-
-### Windows Desktop Automation (`windows-mcp`)
-- [`windows-mcp`](windows-mcp/SKILL.md): Operate Windows 10/11 desktop GUI, capture screenshots/UI trees, and install, upgrade, or troubleshoot `CursorTouch/Windows-MCP` (`v0.9+`).
-- **Prerequisites**: Windows 10/11, [`uv`](https://docs.astral.sh/uv/), and Python 3.14+ (auto-fetched by `uv`).
-  ```powershell
-  uv tool install --force --python 3.14 windows-mcp
-  windows-mcp install --force
-  ```
-  See [`windows-mcp/README.md`](windows-mcp/README.md) for AGY (`~/.gemini/config/mcp_config.json`), Gemini CLI, Claude Code, Codex, Claude Desktop, and security configuration.
-
----
-
-## Installation & Usage
-
-### 1. Antigravity (AGY) & Universal Agents
-Install skills globally to `~/.gemini/config/skills/` (Antigravity) or `~/.agents/skills/` (Codex / Claude Code / OpenCode), and copy [`AGENTS.md`](AGENTS.md) to your agent global rules path (`~/.gemini/config/AGENTS.md`, `~/.codex/AGENTS.md`, `~/.config/opencode/AGENTS.md`, or `~/.claude/CLAUDE.md`):
 ```bash
-TARGET=~/.gemini/config/skills  # or ~/.agents/skills
-
-# Global agent rules
-cp AGENTS.md ~/.gemini/config/AGENTS.md  # or ~/.codex/AGENTS.md, ~/.config/opencode/AGENTS.md
-
-# Developer documentation skills
-cp -r write-docs review-docs "$TARGET/"
-
-# Enterprise BA & Architecture skills
-cp -r enterprise-write-docs enterprise-review-docs "$TARGET/"
-
-# Utility skills
-cp -r mermaid-cli anydoc office-docs larp-worklog windows-mcp "$TARGET/"
+# macOS / Linux
+git clone https://github.com/tienbac2314/skills.git
+cd skills
+chmod +x setup.sh
+./setup.sh --dry-run --vault-path "<path-to-obsidian-vault>" --with-external
+./setup.sh --vault-path "<path-to-obsidian-vault>" --with-external
 ```
 
-### 2. Activating in Chat
-- `/write-docs` - Generate developer guides, API references, architecture docs, or engineering deep-dives.
-- `/review-docs <path>` - Audit developer documentation against repository source code.
-- `/enterprise-write-docs` - Generate enterprise BA specs (BRD/URD/SRS/HLD/CSDL/Runbook/Acceptance).
-- `/enterprise-review-docs <path>` - Audit enterprise specs against governance checklists and quantified NFRs.
-- `mermaid-cli` - Triggered when exporting or rendering diagrams to files.
-- `anydoc` - Triggered when converting Office/PDF documents to Markdown.
-- `office-docs` - Triggered when creating, editing, recalculating, or visually auditing Office/PDF files.
-- `larp-worklog` - Triggered when drafting Jira tasks, worklogs, or standups.
-- `windows-mcp` - Triggered when automating Windows desktop UI or installing/configuring/troubleshooting Windows-MCP.
+What the bootstrap script configures:
+- Copies `AGENTS.md` and `WRITING.md` to `~/.gemini/config/` (AGY), `~/.codex/` (Codex), and `~/.config/opencode/` / `~/.claude/` when present.
+- Copies all 10 custom skills to `~/.agents/skills/` and links them into `~/.gemini/config/skills/` (Windows junctions / Unix symlinks).
+- Sets `OBSIDIAN_VAULT_PATH` (persistent User env var on Windows; shell rc export on macOS/Linux).
+- With `-WithExternal` / `--with-external`, installs the companion external skills via `npx skills add`.
+
+### Manual Setup (Compact)
+
+```bash
+TARGET=~/.agents/skills   # or ~/.gemini/config/skills for AGY
+cp AGENTS.md WRITING.md ~/.codex/            # or ~/.gemini/config/
+cp -r anydoc distilling-session enterprise-review-docs enterprise-write-docs \
+      larp-worklog mermaid-cli office-docs review-docs windows-mcp write-docs "$TARGET/"
+```
+
+---
+
+## 2. Global Agent Configuration (`AGENTS.md` & `WRITING.md`)
+
+[`AGENTS.md`](AGENTS.md) defines 9 core sections enforced across clients:
+1. **Think Before Coding** — State assumptions, surface tradeoffs, avoid unnecessary subagents.
+2. **Simplicity First** — Minimum code required, zero speculation.
+3. **Surgical Changes** — Touch only requested targets, preserve unrelated code.
+4. **Goal-Driven Execution** — Verifiable goals, narrowest meaningful checks.
+5. **Caveman Mode** — Concise replies without filler (auto-clarity for safety/irreversible steps).
+6. **Vietnamese Conventional Commits** — Short imperative subject + abstract body in natural Vietnamese.
+7. **Runtime Tools** — `CodeGraph` for code discovery (when `.codegraph/` exists) and `RTK` prefix for supported shell commands.
+8. **Obsidian Learning & Worklog** — Uses `$OBSIDIAN_VAULT_PATH`; gentle 1-line offer after non-trivial sessions; never writes silently.
+9. **Structured Reader Output** — Points to [`WRITING.md`](WRITING.md) for API audits, checklists, comparison tables, and TSV blocks.
+
+| Client | Global Rules Path | Skills Discovery Path |
+| :--- | :--- | :--- |
+| **Antigravity (AGY)** | `~/.gemini/config/AGENTS.md` | `~/.gemini/config/skills/` |
+| **Codex** | `~/.codex/AGENTS.md` | `~/.agents/skills/` (universal) |
+| **OpenCode** | `~/.config/opencode/AGENTS.md` | `~/.agents/skills/` |
+| **Claude Code** | `~/.claude/CLAUDE.md` | `~/.agents/skills/` |
+
+---
+
+## 3. Custom Skills Catalog (10 Skills)
+
+| Category | Skill | Purpose | Guide / Key Files |
+| :--- | :--- | :--- | :--- |
+| **Knowledge & Worklog** | [`distilling-session`](distilling-session/SKILL.md) | Distill solved problems, debugging, research, or workflows into durable Obsidian notes (Karpathy Wiki merge-first, natural Vietnamese prose + English tech terms, `$OBSIDIAN_VAULT_PATH`). | [`README`](distilling-session/README.md), [`writing-guide`](distilling-session/references/writing-guide.md), [`note-templates`](distilling-session/templates/note-templates.md) |
+| **Knowledge & Worklog** | [`larp-worklog`](larp-worklog/SKILL.md) | Turn brief dev notes, diffs, or chat snippets into structured Jira tasks, acceptance criteria, worklogs, and standups. | [`SKILL.md`](larp-worklog/SKILL.md) |
+| **Docs (Standard)** | [`write-docs`](write-docs/SKILL.md) | Author BRD, SRS, PRD, HLD, LLD, API specs, ADRs, and concise 4-section incident/optimization reports in natural Vietnamese. | [`SKILL.md`](write-docs/SKILL.md) |
+| **Docs (Standard)** | [`review-docs`](review-docs/SKILL.md) | Audit developer docs against source code (`file:line`), natural Vietnamese voice, glossary hygiene, and metric precision. | [`SKILL.md`](review-docs/SKILL.md) |
+| **Docs (Enterprise)** | [`enterprise-write-docs`](enterprise-write-docs/SKILL.md) | Author formal enterprise banking/telecom specs (4-in-1 PTTKHT, 12-field UC Cards, 5D Business Rules, Data Scope RBAC, CSDL). | [`templates/`](enterprise-write-docs/templates/) |
+| **Docs (Enterprise)** | [`enterprise-review-docs`](enterprise-review-docs/SKILL.md) | Strict compliance audit scorecard (out of 40) covering URD, SRS, HLD, LLD, CSDL, runbooks, and test matrices. | [`SKILL.md`](enterprise-review-docs/SKILL.md) |
+| **Office & Diagrams** | [`office-docs`](office-docs/SKILL.md) | Create, edit, recalculate formulas, audit, and visually verify `.xlsx`, `.docx`, `.pptx`, `.pdf`, and `.csv` via `uv run`. | [`README`](office-docs/README.md), `office_render.py`, `office_verify.py` |
+| **Office & Diagrams** | [`anydoc`](anydoc/SKILL.md) | Convert Office documents and PDFs into clean GitHub-Flavored Markdown (`firecrawl-anydoc`). | [`README`](anydoc/README.md) |
+| **Office & Diagrams** | [`mermaid-cli`](mermaid-cli/SKILL.md) | Compile Mermaid diagrams to SVG/PNG/PDF via `mmdc` with Python direct SVG fallback and layout optimization guides. | [`README`](mermaid-cli/README.md), [`references/`](mermaid-cli/references/) |
+| **Desktop Automation** | [`windows-mcp`](windows-mcp/SKILL.md) | Automate Windows 10/11 desktop GUI, UI Automation trees, screenshots, and `Windows-MCP` (`v0.9+`) setup/troubleshooting. | [`README`](windows-mcp/README.md) |
+
+**Enterprise Templates (`enterprise-write-docs/templates/`):**
+[`urd-srs`](enterprise-write-docs/templates/urd-srs-template.md) · [`hld`](enterprise-write-docs/templates/hld-template.md) · [`lld-api`](enterprise-write-docs/templates/lld-api-template.md) · [`csdl-db`](enterprise-write-docs/templates/csdl-db-template.md) · [`runbook-ops`](enterprise-write-docs/templates/runbook-ops-template.md) · [`testcase-matrix`](enterprise-write-docs/templates/testcase-matrix-template.md) · [`bien-ban-nghiem-thu`](enterprise-write-docs/templates/bien-ban-nghiem-thu-template.md)
+
+---
+
+## 4. Companion External Skills & Agent Plugins
+
+Install externally maintained skills globally with `npx skills add`:
+
+```bash
+npx --yes skills add obsidianmd/obsidian-skills@obsidian-markdown -g -y
+npx --yes skills add vercel-labs/skills@find-skills -g -y
+npx --yes skills add mattpocock/skills@grill-me -g -y
+npx --yes skills add mattpocock/skills@grill-with-docs -g -y
+npx --yes skills add mattpocock/skills@handoff -g -y
+```
+
+Recommended plugins (enable in your agent's plugin manager / marketplace):
+- **`superpowers`** — TDD, systematic debugging, brainstorming, planning, and `writing-skills`.
+- **`ponytail`** — Anti-over-engineering review, debt ledger, and audit helpers.
+- **`chrome-devtools`** — Browser debugging and DOM inspection.
+- **`modern-web-guidance`** — Up-to-date web platform guidance.
+
+---
+
+## 5. CLI Tools & MCP Setup (New Machine Checklist)
+
+| Tool | Used By | Install / Verify |
+| :--- | :--- | :--- |
+| **`uv`** | `office-docs`, `windows-mcp` | `irm https://astral.sh/uv/install.ps1 \| iex` (Windows) or `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
+| **Node.js / `npx`** | `skills`, `mermaid-cli`, `anydoc` | Node.js `>= 22.13` (`npx --version`) |
+| **GitHub CLI (`gh`)** | PRs, releases, API checks | `winget install GitHub.cli` / `brew install gh` (`gh auth login`) |
+| **`rtk`** | `AGENTS.md` §7 shell token reduction | Ensure `rtk` is on user `PATH` |
+| **`codegraph`** | `AGENTS.md` §7 code discovery | Ensure `codegraph` CLI is on `PATH` |
+| **`mmdc`** | `mermaid-cli` | `npm install -g @mermaid-js/mermaid-cli` (see [`mermaid-cli/README.md`](mermaid-cli/README.md)) |
+| **`firecrawl-anydoc`** | `anydoc`, `office-docs` | `pip install firecrawl-anydoc` (see [`anydoc/README.md`](anydoc/README.md)) |
+| **`windows-mcp`** | `windows-mcp` (Windows only) | `uv tool install --force --python 3.14 windows-mcp && windows-mcp install --force` (see [`windows-mcp/README.md`](windows-mcp/README.md)) |
+
+Minimal portable `~/.gemini/config/mcp_config.json` (add `windows-mcp` from [`windows-mcp/README.md`](windows-mcp/README.md) if live GUI automation is needed):
+
+```json
+{
+  "mcpServers": {
+    "codegraph": {
+      "command": "codegraph",
+      "args": ["serve", "--mcp"]
+    }
+  }
+}
+```
+
+---
+
+## 6. Activating Skills in Chat
+
+- `distilling-session` — Distill solved obstacles, vibefixes, or research into Obsidian notes (`$OBSIDIAN_VAULT_PATH`).
+- `/write-docs` — Generate developer guides, API docs, architecture specs, or concise incident reports.
+- `/review-docs <path>` — Audit documentation against source code and Vietnamese style rules.
+- `/enterprise-write-docs` — Generate enterprise BA/architecture specs (BRD/URD/SRS/HLD/CSDL/Runbook/Acceptance).
+- `/enterprise-review-docs <path>` — Audit enterprise specs against governance checklists and NFRs.
+- `office-docs` — Create, edit, recalculate, or visually verify `.xlsx`, `.docx`, `.pptx`, `.pdf`, `.csv`.
+- `anydoc` — Convert Office/PDF documents to Markdown.
+- `mermaid-cli` — Export Mermaid diagrams to SVG/PNG/PDF.
+- `larp-worklog` — Draft Jira tasks, worklogs, and standup bullets.
+- `windows-mcp` — Automate Windows desktop UI or configure `Windows-MCP`.

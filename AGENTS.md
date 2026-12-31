@@ -78,3 +78,13 @@ Giữ nguyên luồng refresh cho session hợp lệ.
 * **CodeGraph:** If `.codegraph/codegraph.db` exists and current agent exposes CodeGraph, use it before grep/find for code discovery. OpenCode exposes `codegraph_codegraph_explore`; other clients may expose `codegraph_explore`; shell uses `codegraph explore`. If unavailable, use normal search without retrying it.
 * **RTK:** Prefix supported shell commands with `rtk`. Hooks can rewrite commands or output. If command succeeds, treat output as final and follow user's requested output shape; do not rerun raw command. Use user PATH.
 * **Agents/skills:** Runtime agent and skill lists are authoritative. Read matching `SKILL.md`; invoke only agent types exposed by current client.
+
+## 8. Obsidian Learning & Worklog
+
+* **Vault:** Resolve from `$OBSIDIAN_VAULT_PATH` (follow `99 System/AI Agent Guide.md` taxonomy and safety rules; ask if env var is unset; never log credentials or tokens).
+* **Gentle offer only:** After resolving a non-trivial obstacle, vibefix, or research/learning session (primarily tech/infra/DevOps/software, also general topics), offer once in 1 line to distill it into Obsidian using the `distilling-session` skill. Never write to the vault silently without user confirmation.
+* **Note conventions:** Merge into existing topic notes (Karpathy Wiki style) before creating new files, follow `distilling-session` templates, append a 1-line `[[backlink]]` under `# Daily Notes` in `01 Daily/YYYY-MM-DD.md`, and auto-link only verified existing `[[notes]]` (natural Vietnamese prose + English tech terms).
+
+## 9. Trình bày kết quả cho người đọc
+
+* Đọc [`WRITING.md`](WRITING.md) khi trình bày kết quả rà API, checklist, đối chiếu hoặc bảng để người dùng sao chép.
